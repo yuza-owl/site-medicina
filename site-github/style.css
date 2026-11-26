@@ -160,7 +160,34 @@ h2 em { color: var(--gold-ink); font-weight: inherit; }
 .diamond-list li { position: relative; padding-left: 1.25rem; }
 .diamond-list li::before { position: absolute; top: .68em; left: .08rem; width: .4rem; height: .4rem; border: 1px solid currentColor; transform: rotate(45deg); content: ""; }
 .simulation .diamond-list li::before { color: var(--gold); }
-.simulation-photo { --portrait-position: 84%; align-self: center; width: min(100%, 30rem); margin: 1.5rem auto; }
+.simulation-photo { align-self: center; width: min(100%, 30rem); margin: 1.5rem auto; }
+
+.simulation-photo .photo-media > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: .85;
+}
+.simulation-photo .photo-media > img:first-child {
+  object-position: 70% center;
+  transform: scale(.95);
+}
+.simulation-photo .photo-media > img + img { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .simulation-photo .photo-media { isolation: isolate; }
+  .simulation-photo .photo-media > img {
+    mix-blend-mode: plus-lighter;
+    animation: simulation-photo-cycle 6s ease-in-out infinite;
+  }
+  .simulation-photo .photo-media > img + img { animation-delay: -3s; }
+}
+@keyframes simulation-photo-cycle {
+  0%, 45%, 100% { opacity: .85; }
+  50%, 95% { opacity: 0; }
+}
 
 .comparison {
   background-image: radial-gradient(ellipse 30% 68% at 100% 30%, var(--glow-light), transparent);
@@ -219,7 +246,7 @@ footer a { display: inline-block; }
   .hero::after { background: var(--gold-glow), linear-gradient(0deg, var(--dark) 0, var(--dark) calc(100% - 29rem), #252116db calc(100% - 22rem), transparent calc(100% - 13rem), #25211685 100%); }
   .masthead { padding-block: .8rem; }
   .masthead .button { min-height: 2.65rem; padding: .5rem .8rem; font-size: .875rem; }
-  .hero-copy { padding-block: 11rem 2rem; }
+  .hero-copy { padding-block: 8rem 2rem; }
   .hero h1 { max-width: 13ch; font-size: clamp(2.65rem, 9vw, 4rem); text-wrap: initial; }
   .hero p { margin-block: 1.1rem 1.35rem; }
   .course-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: .45rem; }
@@ -262,6 +289,12 @@ footer a { display: inline-block; }
   bottom: 2.25rem;
   width: clamp(12rem, 30vw, 26rem);
 }
+.changes-symbol, .simulation-symbol {
+  bottom: 0;
+  width: min(15.75rem, 100%);
+}
+.changes-symbol { right: -3rem; }
+.simulation-symbol { left: -3rem; }
 .symbol-anchor.legacy-symbol { position: relative; flex-shrink: 0; width: clamp(7.8rem, 19.5vw, 16.9rem); }
 .admission-symbol { position: relative; width: 106px; }
 .faq-symbol { position: relative; width: clamp(12rem, 30vw, 26rem); margin-top: 1.25rem; }
@@ -283,6 +316,8 @@ footer a { display: inline-block; }
 }
 .symbol-tracking[data-symbol-dock] .site-symbol,
 .symbol-tracking:not([data-symbol-dock="hero"]) .hero-symbol,
+.symbol-tracking:not([data-symbol-dock="changes"]) .changes-symbol,
+.symbol-tracking:not([data-symbol-dock="simulation"]) .simulation-symbol,
 .symbol-tracking:not([data-symbol-dock="legacy"]) .legacy-symbol,
 .symbol-tracking:not([data-symbol-dock="admission"]) .admission-symbol,
 .symbol-tracking:not([data-symbol-dock="faq"]) .faq-symbol { visibility: hidden; }
@@ -300,8 +335,9 @@ footer a { display: inline-block; }
 }
 @media (max-width: 680px) {
   .site-symbol { --symbol-width: 5.25rem; }
-  .faq-symbol { width: 10.5rem; }
+  .changes, .simulation { overflow-x: clip; }
+  .faq-symbol { width: 10.5rem; margin-inline: auto; }
   .symbol-anchor.legacy-symbol { width: 6.825rem; }
-  .hero-symbol { top: 27rem; right: -1rem; bottom: auto; width: 10.5rem; }
+  .hero-symbol { position: relative; right: auto; bottom: auto; width: 10.5rem; margin-bottom: .75rem; }
   .symbol-tracking .site-symbol { --symbol-inset: 1.75rem; }
 }

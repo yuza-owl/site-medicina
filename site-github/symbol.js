@@ -9,6 +9,7 @@ const travelDuration = 1600;
 let frame = 0;
 let returnFrame = 0;
 let activeSection;
+let activeAnchor;
 
 function measure(element) {
   const { left, top, width, height } = element.getBoundingClientRect();
@@ -63,12 +64,15 @@ function placeSymbol() {
     ? lastSection
     : sections.findLast(({ section }) => section.getBoundingClientRect().top <= viewportHeight / 2) ?? sections[0];
 
-  if (current === activeSection) return;
-  const previousAnchor = activeSection?.anchor;
+  const anchor = current.anchor;
+
+  if (current === activeSection && anchor === activeAnchor) return;
+  const previousAnchor = activeAnchor;
   const hadActiveSection = Boolean(activeSection);
   activeSection = current;
+  activeAnchor = anchor;
 
-  if (previousAnchor) {
+  if (previousAnchor?.getClientRects().length || returnFrame) {
     const origin = measure(returnFrame ? symbol : previousAnchor);
     if (returnFrame) {
       cancelAnimationFrame(returnFrame);
@@ -80,12 +84,12 @@ function placeSymbol() {
     symbol.getBoundingClientRect();
   }
 
-  if (current.anchor) {
+  if (anchor) {
     if (hadActiveSection) {
       delete document.body.dataset.symbolDock;
-      moveToAnchor(current.anchor);
+      moveToAnchor(anchor);
     } else {
-      document.body.dataset.symbolDock = current.anchor.dataset.symbolAnchor;
+      document.body.dataset.symbolDock = anchor.dataset.symbolAnchor;
     }
     return;
   }
@@ -115,6 +119,7 @@ function updateMotion() {
     frame = 0;
     returnFrame = 0;
     activeSection = undefined;
+    activeAnchor = undefined;
     clearGeometry();
   } else {
     placeSymbol();
