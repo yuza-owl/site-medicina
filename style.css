@@ -58,11 +58,10 @@ h2 em { color: var(--gold-ink); font-weight: inherit; }
 .button:disabled { opacity: .8; cursor: default; background: var(--gold); }
 
 .hero {
-  --gold-glow: radial-gradient(ellipse at 16% 100%, #deb76138, transparent 55%),
-    radial-gradient(ellipse 36% 40% at 100% 24%, var(--glow-dark), transparent);
+  --hero-blue: #092b49;
   position: relative;
   overflow: hidden;
-  background: var(--dark);
+  background: var(--hero-blue);
   color: var(--mist);
 }
 .hero-photo {
@@ -78,9 +77,9 @@ h2 em { color: var(--gold-ink); font-weight: inherit; }
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: var(--gold-glow),
-    linear-gradient(90deg, var(--dark) 3%, var(--dark) 29%, #252116ec 39%, #25211672 56%, transparent 75%),
-    linear-gradient(0deg, var(--dark) 1%, #25211630 32%, transparent 61%, #25211665);
+  background:
+    linear-gradient(90deg, var(--hero-blue) 28%, #092b49ec 39%, #092b4972 56%, #092b4900 75%),
+    linear-gradient(0deg, var(--hero-blue) 1%, #092b4930 32%, #092b4900 61%, #092b4965);
   content: "";
 }
 .hero-inner { display: flex; min-height: min(49rem, 100svh); flex-direction: column; }
@@ -495,14 +494,20 @@ footer address { font-style: normal; }
 @media (max-width: 900px) {
   .hero-inner { min-height: 40rem; }
   .hero-photo { width: 82%; }
-  .hero::after { background: var(--gold-glow), linear-gradient(90deg, var(--dark) 6%, #252116ed 31%, #25211662 60%, transparent 88%), linear-gradient(0deg, var(--dark) 1%, transparent 52%, #25211655); }
+  .hero::after {
+    background:
+      linear-gradient(90deg, var(--hero-blue) 18%, #092b49ed 31%, #092b4962 60%, #092b4900 88%),
+      linear-gradient(0deg, var(--hero-blue) 1%, #092b4900 52%, #092b4955);
+  }
   .changes-grid, .admission-grid, .faq-grid { gap: 2rem; }
 }
 @media (max-width: 680px) {
   .shell { width: calc(100% - 2rem); }
   .hero-inner { min-height: 0; }
   .hero-photo { width: 100%; height: 28rem; object-position: 76% 25%; }
-  .hero::after { background: var(--gold-glow), linear-gradient(0deg, var(--dark) 0, var(--dark) calc(100% - 29rem), #252116db calc(100% - 22rem), transparent calc(100% - 13rem), #25211685 100%); }
+  .hero::after {
+    background: linear-gradient(0deg, var(--hero-blue) 0, var(--hero-blue) calc(100% - 28rem), #092b49db calc(100% - 22rem), #092b4900 calc(100% - 13rem), #092b4985 100%);
+  }
   .masthead { padding-block: .8rem; }
   .masthead .button { min-height: 2.65rem; padding: .5rem .8rem; font-size: .875rem; }
   .hero-copy { padding-block: 8rem 2rem; }
