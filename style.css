@@ -191,6 +191,7 @@ h2 em { color: var(--gold-ink); font-weight: inherit; }
 .diamond-list li::before { position: absolute; top: .68em; left: .08rem; width: .4rem; height: .4rem; border: 1px solid currentColor; transform: rotate(45deg); content: ""; }
 .simulation .diamond-list li::before { color: var(--gold); }
 .simulation-gallery { align-self: center; margin: 1.5rem 0; }
+.simulation-photo .photo-media > img[hidden] { display: none; }
 .simulation-photo { width: min(100%, 30rem); margin: 0 auto; }
 .simulation-photo .photo-media > img {
   width: 100%;
